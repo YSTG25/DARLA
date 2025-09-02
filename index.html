@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organ Matching System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="loginContainer" class="container">
+        <h1>Welcome to D.A.R.L.A System</h1>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+
+    </div>
+    <div id="InfoContainer" class="container">
+        <button onclick="window.open('system_info.html', '_blank')">System Information</button>
+    </div>
+
+    <div id="registerContainer" class="container hidden">
+        <h1>Register</h1>
+        <input type="text" id="regUsername" placeholder="Username">
+        <input type="password" id="regPassword" placeholder="Password">
+        <button onclick="register()">Register</button>
+        <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+    </div>
+    <div id="notfound" class="hidden">
+        <button onclick="window.open('notfound.html', '_blank')">No Compatible Donor</button>
+    </div>
+    <div id="dashboard" class="container hidden">
+        
+
+        <h1>Welcome, <span id="loggedInUser"></span>!</h1>
+        <h2>Enter Patient Details</h2>
+        <input type="text" id="bloodType" placeholder="Blood Type">
+        <input type="text" id="organsRequired" placeholder="Organs Required (comma separated)">
+        <button onclick="matchOrgans()">Find Matching Donor</button>
+        <div id="matchResult" class="hidden">
+            <h2>Matching Donor</h2>
+            <p id="donorName"></p>
+        </div>
+        <button onclick="logout()">Logout</button>
+    </div>
+    <div id="loadingSpinner" class="spinner" style="display: none;">
+
+    </div>
+    <div id="organDonationInfo" class="container">
+        <h2>About Organ Donation</h2>
+        <p>Organ donation is the process of surgically removing an organ or tissue from one person (the organ donor) and placing it into another person (the recipient). This can be done by living or deceased donors.</p>
+        <h2>History of Organ Donation</h2>
+        <p>The history of organ donation dates back to ancient times, with accounts of organ transplants and donations found in various cultures throughout history. However, modern organ transplantation began in the 20th century with the successful transplantation of the kidney in 1954 by Dr. Joseph E. Murray.</p>
+        <p>Since then, advances in medical technology and surgical techniques have made organ donation and transplantation more successful and widespread, saving countless lives around the world.</p>
+        <h2>Why Organ Donation Matters</h2>
+        <p>Organ donation is crucial for saving lives and improving the quality of life for individuals suffering from organ failure or disease. By donating organs, tissues, and even bone marrow, donors can give others a second chance at life and make a lasting impact on their communities.</p>
+    </div>
+    <!-- HTML -->
+    <div id="matchingDonorsContainer" class="hidden">
+        <div class="result-box">
+            <h2>Matching Donors:</h2>
+            <div id="matchingDonorsList" class="donors-list"></div>
+            <h3>Note: Organ viability duration refers to the time during which organs remain viable for transplantation. It's crucial to act quickly to maximize the chances of successful transplantation.</h3>
+        </div>
+    </div>
+    <div id="systemInfoContainer" class="container hidden">
+        <h2>System Information</h2>
+        <p>This system is designed to match organ donors with patients in need of organ transplants.</p>
+        <p>It uses a sophisticated algorithm to match compatible donors and recipients based on factors such as blood type and the organs required.</p>
+        <p>If you have any questions or concerns about the system, please contact our support team.</p>
+    </div>
+   
+    
+    <script src="script.js"></script>
+</body>
+</html>
